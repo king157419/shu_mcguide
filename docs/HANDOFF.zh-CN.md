@@ -1,6 +1,6 @@
 # Campus Nav MC 开发交接
 
-最后更新：2026-06-08
+最后更新：2026-06-14
 
 ## 一分钟理解项目
 
@@ -12,6 +12,21 @@
 - 游戏聊天、网页控制中心和语音入口共享同一个 `GuideRuntime`；
 - 当前不是 Minecraft 客户端 Mod，也没有游戏内 HUD；
 - 导航 Bot 是独立 Node.js 进程，加入一个已经开放到局域网的 Minecraft 世界。
+
+## 2026-06-14 进展：正式入口真机带路打通 + 控制中心增强 + Git 版本管理
+
+本会话把「正式入口 `crazy --with-minecraft` 在真实图上 `guide` 能带路」这一 P0 跑通，并补齐控制中心可视化、建立 Git 版本管理。
+
+- **P0 真机带路打通**：正式入口的 guide 之前从未真机验收，本会话定位并修复两处根因——
+  - **智能落地**（`adapters/minecraft/lifecycle.ts` 的 `landOnSurface` + `ports/movement.ts` 的 `MovementOptions.approach` + `MineflayerMovementAdapter.approachLand`）：Bot 出生点常离起点上千格，跨图寻路因区块未加载而失败/悬空卡死。仅对路线**第一个**路点执行「高空 tp(y=200)→轮询等区块加载→采真实地表→落地」，把 Bot 稳稳放到起点再寻路。**坑**：简化版「直接 tp 到数据 y」会因目标区块未加载导致 Bot 悬空、pathfinder 原地转头卡死，必须高空 tp+等区块+采地表。
+  - **只走路网段**（`GuideRuntime.trimBuildingEndpoints`，`crazy.ts` 传 `true`）：OSM 建筑中心常在 3D 楼体内走不进，带路去掉首尾建筑端点只走路网；预览/事件仍发完整路线。
+  - 实测体育馆→聚丰购物广场(1764m) 连续 3 次成功带路；游泳馆等个别路线 pathfinder 卡真实地形（已知局限，候选 `mineflayer-baritone` 能破障但更不稳，301★ 的 `mineflayer-pathfinder` 更可靠）。
+- **控制中心增强**（`adapters/http/control-center.ts`）：区分命名建筑(实心点+防重叠标签)与路网路口(灰点)、地图拖拽缩放(滚轮锚定鼠标+双击复位)、Bot 实时红点(`GuideRuntime.botPosition` + `GET /api/bot` + 前端 1.5s 轮询)。下拉框只列 139 个命名建筑。
+- **关键运维经验**：单人世界「对局域网开放」里 `/op` 命令是红色（无效）属正常——它是 level-3 专用服务器命令；勾「允许命令」给的是 level-2，已能 `/tp`。Bot 能 tp 即权限足够，不要纠结 `/op`。
+- **游戏内小地图**：用户客户端已装 Fabric 0.19.3 + Fabric API 0.119.4 + Xaero's Minimap 26.1.0 + Xaero's World Map 1.41.0（命令行装到 `D:\1.20.1\versions\fabric-loader-0.19.3-1.21.4`，存档从原版 `versions/1.21.4/saves` 复制过去）。已生成 `data/xaero-campus-waypoints.txt`（139 建筑）。**未完成**：直接写入 `xaero/minimap/Arnis World 1/dim%minecraft$overworld/mw$default_1.txt` 的标准格式被 Xaero 26.x 忽略（建筑名未显示），需让用户在游戏内手动建一个 waypoint，照其真实文件格式校准后重写。
+- **Git 版本管理**：项目首次纳入 Git，远程 `https://github.com/king157419/shu_mcguide`（main 分支）。从此可回退任意改动。
+
+> 仍待做：Xaero waypoint 格式校准（建筑名显示）；游泳馆类真实地形卡 pathfinder（局限）；`guide` 不等待玩家（导游应等游客跟上）；东南西北 HUD 字残缺（小问题）；F6 A\* 搜索过程可视化；真实 Provider Key 验收 STT/TTS/LLM。
 
 ## 2026-06-08 进展：真实地图打通（F2→F5 实地验收）
 
