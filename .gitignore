@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env
+*.log
+*.tmp
+*.png
+coverage/
+data/local-world.json
+data/real-map.json
+data/osm-raw.json

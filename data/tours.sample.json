@@ -1,0 +1,15 @@
+[
+  {
+    "id": "highlights",
+    "name": "Campus Highlights",
+    "metric": "distance",
+    "stops": ["south-gate", "library", "j-building", "lake", "east-canteen"],
+    "announcements": {
+      "south-gate": "Welcome to the campus.",
+      "library": "This is the main library.",
+      "j-building": "This is a major teaching building.",
+      "lake": "This is the lakeside area.",
+      "east-canteen": "The tour ends at the east canteen."
+    }
+  }
+]

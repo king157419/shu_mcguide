@@ -1,0 +1,28 @@
+{
+  "name": "campus-nav-mc",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "nav": "tsx src/cli.ts",
+    "bot": "tsx src/minecraft/bot.ts",
+    "voice": "tsx src/voice/voice-cli.ts",
+    "survey": "tsx src/survey-cli.ts",
+    "osm": "tsx src/osm-to-graph.ts",
+    "crazy": "tsx src/composition/crazy.ts"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "mineflayer": "^4.27.0",
+    "mineflayer-pathfinder": "^2.4.5",
+    "openai": "^4.104.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.30",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3",
+    "vitest": "^2.1.9"
+  }
+}

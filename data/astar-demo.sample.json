@@ -1,0 +1,36 @@
+{
+  "note": "A* vs Dijkstra 对照演示图。坐标与道路距离几何一致（相邻节点间距=道路距离），启发值可采纳，A* 会明显少探索节点。终点在右下角，左侧 p->q->r->s 是一条朝相反方向的死胡同：Dijkstra 会按代价盲目铺开、把它整条探索掉，A* 因启发值指向终点而完全无视。配 `npm run nav -- --data data/astar-demo.sample.json --from 起点 --to 终点 --compare` 使用。",
+  "buildings": [
+    { "id": "a", "name": "起点", "mc": { "x": 0, "y": 64, "z": 0 } },
+    { "id": "b", "name": "B", "mc": { "x": 100, "y": 64, "z": 0 } },
+    { "id": "c", "name": "C", "mc": { "x": 200, "y": 64, "z": 0 } },
+    { "id": "d", "name": "D", "mc": { "x": 0, "y": 64, "z": 100 } },
+    { "id": "e", "name": "E", "mc": { "x": 100, "y": 64, "z": 100 } },
+    { "id": "f", "name": "F", "mc": { "x": 200, "y": 64, "z": 100 } },
+    { "id": "g", "name": "G", "mc": { "x": 0, "y": 64, "z": 200 } },
+    { "id": "h", "name": "H", "mc": { "x": 100, "y": 64, "z": 200 } },
+    { "id": "goal", "name": "终点", "mc": { "x": 200, "y": 64, "z": 200 } },
+    { "id": "p", "name": "岔路P", "mc": { "x": -100, "y": 64, "z": 0 } },
+    { "id": "q", "name": "岔路Q", "mc": { "x": -200, "y": 64, "z": 0 } },
+    { "id": "r", "name": "岔路R", "mc": { "x": -300, "y": 64, "z": 0 } },
+    { "id": "s", "name": "岔路S", "mc": { "x": -400, "y": 64, "z": 0 } }
+  ],
+  "roads": [
+    { "from": "a", "to": "b", "distance": 100 },
+    { "from": "b", "to": "c", "distance": 100 },
+    { "from": "a", "to": "d", "distance": 100 },
+    { "from": "b", "to": "e", "distance": 100 },
+    { "from": "c", "to": "f", "distance": 100 },
+    { "from": "d", "to": "e", "distance": 100 },
+    { "from": "e", "to": "f", "distance": 100 },
+    { "from": "d", "to": "g", "distance": 100 },
+    { "from": "e", "to": "h", "distance": 100 },
+    { "from": "f", "to": "goal", "distance": 100 },
+    { "from": "g", "to": "h", "distance": 100 },
+    { "from": "h", "to": "goal", "distance": 100 },
+    { "from": "a", "to": "p", "distance": 100 },
+    { "from": "p", "to": "q", "distance": 100 },
+    { "from": "q", "to": "r", "distance": 100 },
+    { "from": "r", "to": "s", "distance": 100 }
+  ]
+}

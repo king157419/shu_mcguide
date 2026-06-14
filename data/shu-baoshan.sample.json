@@ -1,0 +1,65 @@
+{
+  "note": "上海大学宝山校区样例导航图。distance/time 可用于课程设计演示；mc 坐标是占位值，拿到 AI 生成地图后替换即可。",
+  "buildings": [
+    {
+      "id": "library",
+      "name": "图书馆",
+      "aliases": ["library", "校图书馆"],
+      "mc": { "x": 0, "y": 64, "z": 0 }
+    },
+    {
+      "id": "j-building",
+      "name": "J楼",
+      "aliases": ["教学楼", "J教学楼", "j楼"],
+      "mc": { "x": 140, "y": 64, "z": -35 }
+    },
+    {
+      "id": "east-canteen",
+      "name": "东区食堂",
+      "aliases": ["食堂", "餐厅", "东食堂"],
+      "mc": { "x": 295, "y": 64, "z": 20 }
+    },
+    {
+      "id": "admin",
+      "name": "行政楼",
+      "aliases": ["行政中心"],
+      "mc": { "x": -95, "y": 64, "z": -60 }
+    },
+    {
+      "id": "south-gate",
+      "name": "南门",
+      "aliases": ["校门", "正门"],
+      "mc": { "x": -210, "y": 64, "z": 135 }
+    },
+    {
+      "id": "east-dorm",
+      "name": "东区宿舍",
+      "aliases": ["宿舍", "寝室", "东区寝室"],
+      "mc": { "x": 420, "y": 64, "z": 115 }
+    },
+    {
+      "id": "gym",
+      "name": "体育馆",
+      "aliases": ["体育中心"],
+      "mc": { "x": -145, "y": 64, "z": 210 }
+    },
+    {
+      "id": "lake",
+      "name": "泮池",
+      "aliases": ["湖", "湖边"],
+      "mc": { "x": 65, "y": 64, "z": 155 }
+    }
+  ],
+  "roads": [
+    { "from": "library", "to": "j-building", "distance": 230, "time": 4 },
+    { "from": "j-building", "to": "east-canteen", "distance": 180, "time": 3 },
+    { "from": "east-canteen", "to": "east-dorm", "distance": 210, "time": 4 },
+    { "from": "library", "to": "admin", "distance": 160, "time": 3 },
+    { "from": "admin", "to": "south-gate", "distance": 240, "time": 5 },
+    { "from": "south-gate", "to": "gym", "distance": 170, "time": 4 },
+    { "from": "gym", "to": "lake", "distance": 210, "time": 5 },
+    { "from": "lake", "to": "library", "distance": 190, "time": 4 },
+    { "from": "lake", "to": "east-canteen", "distance": 260, "time": 5 },
+    { "from": "j-building", "to": "lake", "distance": 150, "time": 3 }
+  ]
+}
